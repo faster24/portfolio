@@ -14,13 +14,13 @@ export default function BlogPage() {
                 </div>
                 <div className="container mx-auto px-4">
                     <div className="max-w-3xl">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-1 text-sm text-gray-200">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-[color:var(--border)] bg-[var(--muted)] px-4 py-1 text-sm text-[color:var(--foreground)]">
                             Blog
                         </span>
                         <h1 className="mt-6 text-4xl md:text-6xl font-bold tracking-tight">
                             Thoughts on design, systems, and engineering
                         </h1>
-                        <p className="mt-6 text-lg text-gray-400">
+                        <p className="mt-6 text-lg text-[color:var(--muted-foreground)]">
                             Deep dives on product craftsmanship, motion, and the habits that keep modern web teams shipping with confidence.
                         </p>
                     </div>
@@ -34,24 +34,24 @@ export default function BlogPage() {
                             <Link
                                 key={post.slug}
                                 href={`/blog/${post.slug}`}
-                                className="group rounded-2xl border border-white/10 bg-white/5 overflow-hidden transition-all hover:bg-white/10 hover:border-white/20"
+                                className="group rounded-2xl border border-[color:var(--border)] bg-[var(--card)] overflow-hidden transition-all hover:bg-[var(--card-hover)] hover:border-[color:var(--border-strong)]"
                             >
                                 <div className={`h-40 w-full ${post.cover}`} />
                                 <div className="p-6">
-                                    <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-gray-400">
-                                        <span className="rounded-full bg-white/10 px-3 py-1 text-gray-200">
+                                    <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[color:var(--muted-foreground)]">
+                                        <span className="rounded-full bg-[var(--muted)] px-3 py-1 text-[color:var(--foreground)]">
                                             {post.category}
                                         </span>
                                         <span>{formatDate(post.date)}</span>
                                         <span>{post.readTime}</span>
                                     </div>
-                                    <h2 className="mt-4 text-xl font-bold text-white transition-colors group-hover:text-indigo-300">
+                                    <h2 className="mt-4 text-xl font-bold text-[color:var(--foreground)] transition-colors group-hover:text-indigo-300">
                                         {post.title}
                                     </h2>
-                                    <p className="mt-3 text-sm text-gray-400 line-clamp-3">
+                                    <p className="mt-3 text-sm text-[color:var(--muted-foreground)] line-clamp-3">
                                         {post.excerpt}
                                     </p>
-                                    <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-white">
+                                    <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[color:var(--foreground)]">
                                         Read article
                                         <ArrowRight className="h-4 w-4" />
                                     </div>
