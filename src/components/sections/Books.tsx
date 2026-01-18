@@ -20,7 +20,7 @@ const books: Book[] = [
         author: "Robert C. Martin",
         description:
             "A classic guide to writing readable, maintainable code with practical principles and real-world examples.",
-        image: "/images/books/clean-code.jpg",
+        image: "/assets/CleanCode.jpg",
         year: "2008",
         status: "Recommended",
     },
@@ -29,7 +29,7 @@ const books: Book[] = [
         author: "James Clear",
         description:
             "An actionable framework for building good habits and breaking bad ones through small, consistent changes.",
-        image: "/images/books/atomic-habits.jpg",
+        image: "/assets/atomic-habits.jpg",
         year: "2018",
         status: "Recommended",
     },
@@ -38,7 +38,7 @@ const books: Book[] = [
         author: "Martin Kleppmann",
         description:
             "A deep dive into building reliable, scalable systems with modern data infrastructure patterns.",
-        image: "/images/books/ddia.jpg",
+        image: "/assets/designing-data-intensive-applications.jpg",
         year: "2017",
         status: "Reading",
     },
@@ -47,7 +47,7 @@ const books: Book[] = [
         author: "Andrew Hunt & David Thomas",
         description:
             "Timeless advice on becoming a better developer through practical habits and mindful craftsmanship.",
-        image: "/images/books/pragmatic-programmer.jpg",
+        image: "/assets/the-pragmatic-programmer.jpg",
         year: "1999",
         status: "Recommended",
     },
@@ -56,7 +56,7 @@ const books: Book[] = [
         author: "Cal Newport",
         description:
             "Strategies for focused, distraction-free work that helps produce high-value output and learning.",
-        image: "/images/books/deep-work.jpg",
+        image: "/assets/deep-work.jpg",
         year: "2016",
         status: "Recommended",
     },
