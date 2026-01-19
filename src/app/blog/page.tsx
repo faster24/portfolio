@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { formatDate, getBlogPosts } from "@/lib/blog";
 
@@ -31,9 +30,11 @@ export default function BlogPage() {
                 <div className="container mx-auto px-4">
                     <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
                         {posts.map((post) => (
-                            <Link
+                            <a
                                 key={post.slug}
-                                href={`/blog/${post.slug}`}
+                                href={post.url}
+                                target="_blank"
+                                rel="noreferrer"
                                 className="group rounded-2xl border border-[color:var(--border)] bg-[var(--card)] overflow-hidden transition-all hover:bg-[var(--card-hover)] hover:border-[color:var(--border-strong)]"
                             >
                                 <div className={`h-40 w-full ${post.cover}`} />
@@ -56,7 +57,7 @@ export default function BlogPage() {
                                         <ArrowRight className="h-4 w-4" />
                                     </div>
                                 </div>
-                            </Link>
+                            </a>
                         ))}
                     </div>
                 </div>
