@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Role = {
@@ -9,7 +8,6 @@ type Role = {
     company: string;
     period: string;
     context?: string;
-    link?: { label: string; href: string };
     highlights: string[];
 };
 
@@ -19,7 +17,6 @@ const roles: Role[] = [
         company: "InnoSys",
         period: "Jun 2025 – Present",
         context: "Startup: 4 developers and 1 UX designer",
-        link: { label: "TripsMyanmar.com", href: "https://tripsmyanmar.com" },
         highlights: [
             "TripsMyanmar.com (travel booking platform): owned the order management module end-to-end, covering the order status workflow, admin order dashboard, and payments, invoicing and refunds.",
             "Built with Laravel (PHP) and PostgreSQL, working with the UX designer to turn designs into working screens.",
@@ -29,10 +26,6 @@ const roles: Role[] = [
         title: "Senior Backend Developer",
         company: "MyanAnt Co.",
         period: "Jun 2024 – Dec 2024",
-        link: {
-            label: "MyanAnt on Google Play",
-            href: "https://play.google.com/store/apps/details?id=com.myanants.app&hl=en",
-        },
         highlights: [
             "Designed and built the Laravel (PHP) backend for a domestic service booking application, including JWT authentication.",
             "Built admin dashboards with Filament and React so staff could manage bookings, service providers and customers without developer help.",
@@ -96,16 +89,6 @@ export function Experience() {
                                         </li>
                                     ))}
                                 </ul>
-                                {role.link ? (
-                                    <a
-                                        href={role.link.href}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[color:var(--blue)] hover:underline"
-                                    >
-                                        {role.link.label} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                                    </a>
-                                ) : null}
                             </div>
                         </motion.li>
                     ))}

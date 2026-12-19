@@ -11,7 +11,7 @@ const fadeUp = {
 
 export function Hero() {
     return (
-        <section className="flex min-h-[100dvh] items-end pb-[clamp(4rem,8vw,8rem)] pt-32">
+        <section className="pb-[clamp(4rem,8vw,8rem)] pt-28 md:pt-32">
             <motion.div
                 initial="hidden"
                 animate="visible"
@@ -45,9 +45,11 @@ export function Hero() {
                         </div>
                     </dl>
                     <p className="mb-8 max-w-[72ch] text-[color:var(--muted-foreground)]">
-                        I build PHP web applications with Laravel, WordPress and Drupal on MySQL and PostgreSQL — from
-                        government websites to booking and payment systems. Comfortable across the LAMP and MERN stacks,
-                        used to working closely with UX designers, and able to add AI features with Python and FastAPI.
+                        Full-stack developer with 4+ years building PHP applications in Laravel, WordPress and Drupal on
+                        MySQL and PostgreSQL — from government websites to booking platforms with payments, invoicing and
+                        refunds. I own features end-to-end: REST APIs and JWT authentication on the backend, React and
+                        Filament admin dashboards on the front, built closely with UX designers. I also add AI features
+                        with Python and FastAPI, including RAG pipelines and LLM APIs.
                     </p>
                     <div className="flex flex-wrap gap-3">
                         <a

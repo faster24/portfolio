@@ -12,6 +12,7 @@ type Project = {
     tech: string[];
     highlights: string[];
     imageUrl?: string;
+    imageAlt?: string;
     link?: string;
     github?: string;
 };
@@ -25,6 +26,8 @@ const projects: Project[] = [
             "Built an ERP prototype for golf course management covering the essential ERP modules.",
             "Containerised with Docker and covered with PHPUnit tests.",
         ],
+        imageUrl: "/assets/golf-erp-award.jpg",
+        imageAlt: "Team receiving the 3rd Place Award at the CIMSO–RSU Hospitality ERP Hackathon 2025",
         github: "https://github.com/faster24/Golf-ERP",
     },
     {
@@ -49,12 +52,15 @@ const projects: Project[] = [
         link: "https://llm-price-classifier.vercel.app",
     },
     {
-        title: "University Learning Management System",
-        meta: "Full-stack web application",
-        tech: ["Laravel", "Next.js", "Node.js", "Tailwind", "REST", "Nginx"],
-        highlights: ["A centralized LMS for managing courses, content delivery, and student progress tracking."],
-        imageUrl: "/assets/LMS.png",
-        github: "https://github.com/faster24/electronic-dep-LMS",
+        title: "TripsMyanmar.com",
+        meta: "Travel booking platform · InnoSys · 2025 – Present",
+        tech: ["Laravel", "PHP", "PostgreSQL"],
+        highlights: [
+            "Owned the order management module end-to-end: order status workflow, admin order dashboard, and payments, invoicing and refunds.",
+            "Worked with the UX designer to turn designs into working screens.",
+        ],
+        imageUrl: "/assets/ME-Travel.png",
+        link: "https://tripsmyanmar.com",
     },
 ];
 
@@ -68,7 +74,7 @@ export function Projects() {
                     index="02"
                     label="Projects"
                     title="Selected work"
-                    description="Hackathon, course and personal projects across Laravel, React and Python/FastAPI."
+                    description="Production, hackathon and course projects across Laravel, React and Python/FastAPI."
                 />
 
                 <div className="grid gap-6 md:grid-cols-12">
@@ -87,7 +93,7 @@ export function Projects() {
                             {project.imageUrl ? (
                                 <Image
                                     src={project.imageUrl}
-                                    alt={`${project.title} screenshot`}
+                                    alt={project.imageAlt ?? `${project.title} screenshot`}
                                     width={1200}
                                     height={675}
                                     className="aspect-video w-full border-b border-[color:var(--border)] object-cover object-top"
