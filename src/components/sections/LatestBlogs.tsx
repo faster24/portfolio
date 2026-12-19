@@ -1,5 +1,8 @@
 import { ArrowRight } from "lucide-react";
-import { formatDate, getBlogPosts } from "@/lib/blog";
+import { getBlogPosts } from "@/lib/blog";
+import { site } from "@/lib/site";
+import { BlogCard } from "@/components/ui/BlogCard";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function LatestBlogs() {
     const posts = [...getBlogPosts()]
@@ -7,58 +10,31 @@ export function LatestBlogs() {
         .slice(0, 3);
 
     return (
-        <section id="latest-blogs" className="py-24 bg-[var(--background)]">
-            <div className="container mx-auto px-4">
-                <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12">
-                    <div>
-                        <h2 className="text-3xl md:text-5xl font-bold mb-4">Latest Articles</h2>
-                        <p className="text-[color:var(--muted-foreground)] max-w-2xl">
-                            Recent writing on design, engineering, and the systems behind great products.
-                        </p>
-                    </div>
-                    <a
-                        href="https://medium.com/@nyiyenaing186"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-[color:var(--foreground)] hover:text-indigo-400 transition-colors"
-                    >
-                        View all posts
-                        <ArrowRight className="h-4 w-4" />
-                    </a>
-                </div>
+        <section id="latest-blogs" className="scroll-mt-16 py-[clamp(4rem,8vw,8rem)]">
+            <div className="mx-auto max-w-[1280px] px-6">
+                <SectionHeading
+                    index="05"
+                    label="Writing"
+                    title="Latest articles"
+                    description="Notes on engineering and the systems behind the products I build."
+                />
 
-                <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                    {posts.map((post) => (
-                        <a
-                            key={post.slug}
-                            href={post.url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="group rounded-2xl border border-[color:var(--border)] bg-[var(--card)] overflow-hidden transition-all hover:bg-[var(--card-hover)] hover:border-[color:var(--border-strong)]"
-                        >
-                            <div className={`h-40 w-full ${post.cover}`} />
-                            <div className="p-6">
-                                <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[color:var(--muted-foreground)]">
-                                    <span className="rounded-full bg-[var(--muted)] px-3 py-1 text-[color:var(--foreground)]">
-                                        {post.category}
-                                    </span>
-                                    <span>{formatDate(post.date)}</span>
-                                    <span>{post.readTime}</span>
-                                </div>
-                                <h3 className="mt-4 text-xl font-bold text-[color:var(--foreground)] transition-colors group-hover:text-indigo-300">
-                                    {post.title}
-                                </h3>
-                                <p className="mt-3 text-sm text-[color:var(--muted-foreground)] line-clamp-3">
-                                    {post.excerpt}
-                                </p>
-                                <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-[color:var(--foreground)]">
-                                    Read article
-                                    <ArrowRight className="h-4 w-4" />
-                                </div>
-                            </div>
-                        </a>
+                <div className="grid gap-10 md:grid-cols-12 md:gap-6">
+                    {posts.map((post, index) => (
+                        <div key={post.slug} className={index === 0 ? "md:col-span-6" : "md:col-span-3"}>
+                            <BlogCard post={post} />
+                        </div>
                     ))}
                 </div>
+
+                <a
+                    href={site.medium}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-12 inline-flex items-center gap-2 text-sm font-semibold text-[color:var(--blue)] hover:underline"
+                >
+                    View all posts <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
             </div>
         </section>
     );

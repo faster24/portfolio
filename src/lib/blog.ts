@@ -6,7 +6,6 @@ export type BlogPost = {
     readTime: string;
     category: string;
     tags: string[];
-    cover: string;
     url: string;
 };
 
@@ -20,7 +19,6 @@ const blogPosts: BlogPost[] = [
         readTime: "6 min read",
         category: "Functional Programming",
         tags: ["Functional Programming", "Part 1", "Notes"],
-        cover: "bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500",
         url: "https://medium.com/@nyiyenaing186/dummys-note-of-functional-programming-part-1-a8492937144f",
     },
     {
@@ -32,7 +30,6 @@ const blogPosts: BlogPost[] = [
         readTime: "7 min read",
         category: "Functional Programming",
         tags: ["Functional Programming", "Part 2", "Notes"],
-        cover: "bg-gradient-to-br from-sky-500 via-cyan-500 to-emerald-500",
         url: "https://medium.com/@nyiyenaing186/dummys-note-of-functional-programming-part-2-e03fa30cbab8",
     },
     {
@@ -44,7 +41,6 @@ const blogPosts: BlogPost[] = [
         readTime: "6 min read",
         category: "Functional Programming",
         tags: ["Functional Programming", "Part 3", "Notes"],
-        cover: "bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500",
         url: "https://medium.com/@nyiyenaing186/dummys-note-of-functional-programming-part-3-993c3f9eac4b",
     },
 ];
