@@ -1,56 +1,39 @@
-import Link from "next/link";
-import { Github, Twitter, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, PenLine } from "lucide-react";
+import { site } from "@/lib/site";
+
+const links = [
+    { label: "GitHub", href: site.github, icon: Github },
+    { label: "LinkedIn", href: site.linkedin, icon: Linkedin },
+    { label: "Medium", href: site.medium, icon: PenLine },
+    { label: "Email", href: `mailto:${site.email}`, icon: Mail },
+];
 
 export function Footer() {
     return (
-        <footer className="border-t border-[color:var(--border)] bg-[var(--background)] py-12 mt-20">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-                    <div className="flex flex-col items-center md:items-start gap-2">
-                        <span className="text-xl font-bold tracking-tight">Portfolio</span>
-                        <p className="text-[color:var(--muted-foreground)] text-sm">
-                            Building digital experiences that matter.
-                        </p>
-                    </div>
-
-                    <div className="flex items-center gap-6">
-                        <Link
-                            href="#"
-                            className="text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] transition-colors p-2 hover:bg-[var(--muted)] rounded-full"
-                        >
-                            <Github className="w-5 h-5" />
-                        </Link>
-                        <Link
-                            href="#"
-                            className="text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] transition-colors p-2 hover:bg-[var(--muted)] rounded-full"
-                        >
-                            <Twitter className="w-5 h-5" />
-                        </Link>
-                        <Link
-                            href="#"
-                            className="text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] transition-colors p-2 hover:bg-[var(--muted)] rounded-full"
-                        >
-                            <Linkedin className="w-5 h-5" />
-                        </Link>
-                        <Link
-                            href="#"
-                            className="text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] transition-colors p-2 hover:bg-[var(--muted)] rounded-full"
-                        >
-                            <Mail className="w-5 h-5" />
-                        </Link>
-                    </div>
+        <footer className="bg-[var(--foreground)] py-12 text-[color:var(--background)]">
+            <div className="mx-auto grid max-w-[1280px] gap-8 px-6 md:grid-cols-12">
+                <div className="md:col-span-6">
+                    <p className="text-xl font-bold tracking-tight">{site.name}</p>
+                    <p className="mt-2 text-sm text-[color:var(--border-strong)]">Full-Stack Developer · Pathum Thani, Thailand</p>
                 </div>
-                <div className="border-t border-[color:var(--border)] mt-8 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-[color:var(--muted-foreground)]">
-                    <p>© {new Date().getFullYear()} Developer Portfolio. All rights reserved.</p>
-                    <div className="flex gap-4 mt-4 md:mt-0">
-                        <Link href="#" className="hover:text-[color:var(--foreground)]">
-                            Privacy Policy
-                        </Link>
-                        <Link href="#" className="hover:text-[color:var(--foreground)]">
-                            Terms of Service
-                        </Link>
-                    </div>
-                </div>
+                <ul className="flex items-center gap-2 md:col-span-6 md:justify-end">
+                    {links.map(({ label, href, icon: Icon }) => (
+                        <li key={label}>
+                            <a
+                                href={href}
+                                target={href.startsWith("mailto:") ? undefined : "_blank"}
+                                rel="noreferrer"
+                                aria-label={label}
+                                className="flex rounded-lg p-2 text-[color:var(--border-strong)] transition-colors duration-200 hover:text-[color:var(--background)]"
+                            >
+                                <Icon className="h-5 w-5" aria-hidden="true" />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <p className="border-t border-white/15 pt-8 font-mono text-xs text-[color:var(--border-strong)] md:col-span-12">
+                    © {new Date().getFullYear()} {site.name}
+                </p>
             </div>
         </footer>
     );

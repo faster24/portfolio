@@ -1,50 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --surface: #0a0a0a;
-  --surface-muted: rgba(255, 255, 255, 0.04);
-  --surface-elevated: rgba(10, 10, 10, 0.92);
-  --card: rgba(255, 255, 255, 0.05);
-  --card-hover: rgba(255, 255, 255, 0.1);
-  --border: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.24);
-  --accent: #ffffff;
-  --accent-foreground: #0a0a0a;
-  --muted-foreground: #9ca3af;
-  --muted: rgba(255, 255, 255, 0.08);
-}
-
-.theme-light {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
   --surface: #ffffff;
-  --surface-muted: rgba(15, 23, 42, 0.04);
-  --surface-elevated: rgba(248, 250, 252, 0.96);
+  --surface-muted: #f2f2f2;
+  --surface-elevated: #ffffff;
   --card: #ffffff;
-  --card-hover: rgba(15, 23, 42, 0.05);
-  --border: rgba(15, 23, 42, 0.12);
-  --border-strong: rgba(15, 23, 42, 0.24);
-  --accent: #0f172a;
+  --card-hover: #f2f2f2;
+  --border: #d5dad9;
+  --border-strong: #a9b2b1;
+  --accent: #d82c2c;
+  --accent-hover: #c02727;
   --accent-foreground: #ffffff;
-  --muted-foreground: #475569;
-  --muted: rgba(15, 23, 42, 0.08);
-  color-scheme: light;
+  --blue: #0033a0;
+  --muted-foreground: #5f6766;
+  --muted: #f2f2f2;
 }
 
 @theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

@@ -1,49 +1,71 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
+import { site } from "@/lib/site";
+
+const fadeUp = {
+    hidden: { opacity: 0, y: 16 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.42, ease: "easeOut" as const } },
+};
 
 export function Hero() {
     return (
-        <section className="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
-            {/* Background elements */}
-            <div className="absolute inset-0 z-0">
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl" />
-                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl" />
-            </div>
-
-            <div className="container mx-auto px-4 z-10 text-center">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <span className="inline-block py-1 px-3 rounded-full bg-[var(--muted)] text-sm font-medium mb-6 backdrop-blur-sm border border-[color:var(--border)]">
-                        Available for freelance work
-                    </span>
-                    <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-r from-[color:var(--foreground)] via-[color:var(--foreground)] to-[color:var(--muted-foreground)]">
-                        Building Digital <br />
-                        Experiences
-                    </h1>
-                    <p className="text-xl text-[color:var(--muted-foreground)] max-w-2xl mx-auto mb-10">
-                        I&apos;m a full-stack developer passionate about building accessible, pixel-perfect, and performant web applications.
+        <section className="flex min-h-[100dvh] items-end pb-[clamp(4rem,8vw,8rem)] pt-32">
+            <motion.div
+                initial="hidden"
+                animate="visible"
+                transition={{ staggerChildren: 0.08 }}
+                className="mx-auto grid w-full max-w-[1280px] gap-12 px-6 md:grid-cols-12 md:gap-6"
+            >
+                <motion.div variants={fadeUp} className="md:col-span-8">
+                    <p className="mb-6 font-mono text-sm text-[color:var(--muted-foreground)]">
+                        <span className="text-[color:var(--accent)]">●</span> Open to full-time, part-time or remote roles
                     </p>
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <h1 className="text-[clamp(3.5rem,11vw,9rem)] font-bold leading-[0.9] tracking-tighter">
+                        Nyi Ye
+                        <br />
+                        Naing<span className="text-[color:var(--accent)]">.</span>
+                    </h1>
+                </motion.div>
+
+                <motion.div variants={fadeUp} className="flex flex-col justify-end md:col-span-4">
+                    <dl className="mb-8 grid grid-cols-3 gap-4 border-t-2 border-[color:var(--foreground)] pt-4 text-sm md:grid-cols-1 md:gap-2">
+                        <div>
+                            <dt className="sr-only">Role</dt>
+                            <dd className="font-bold">Full-Stack Developer</dd>
+                        </div>
+                        <div>
+                            <dt className="sr-only">Location</dt>
+                            <dd className="text-[color:var(--muted-foreground)]">Pathum Thani, Thailand</dd>
+                        </div>
+                        <div>
+                            <dt className="sr-only">Experience</dt>
+                            <dd className="font-mono text-[color:var(--muted-foreground)]">4+ years</dd>
+                        </div>
+                    </dl>
+                    <p className="mb-8 max-w-[72ch] text-[color:var(--muted-foreground)]">
+                        I build PHP web applications with Laravel, WordPress and Drupal on MySQL and PostgreSQL — from
+                        government websites to booking and payment systems. Comfortable across the LAMP and MERN stacks,
+                        used to working closely with UX designers, and able to add AI features with Python and FastAPI.
+                    </p>
+                    <div className="flex flex-wrap gap-3">
                         <a
-                            href="#projects"
-                            className="px-8 py-3 bg-[var(--accent)] text-[color:var(--accent-foreground)] font-bold rounded-full transition-opacity hover:opacity-90 flex items-center gap-2"
+                            href={site.cvPath}
+                            download
+                            className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[color:var(--accent-foreground)] transition-colors duration-200 hover:bg-[var(--accent-hover)] active:translate-y-px"
                         >
-                            View Projects <ArrowRight className="w-4 h-4" />
+                            <Download className="h-4 w-4" aria-hidden="true" /> Download CV
                         </a>
                         <a
-                            href="#contact"
-                            className="px-8 py-3 bg-[var(--muted)] text-[color:var(--foreground)] font-bold rounded-full transition-colors border border-[color:var(--border)] backdrop-blur-sm hover:bg-[var(--card-hover)]"
+                            href="#projects"
+                            className="inline-flex items-center gap-2 rounded-lg border-[1.5px] border-[color:var(--border-strong)] px-5 py-3 text-sm font-semibold transition-colors duration-200 hover:bg-[var(--surface-muted)]"
                         >
-                            Contact Me
+                            View work <ArrowDown className="h-4 w-4" aria-hidden="true" />
                         </a>
                     </div>
                 </motion.div>
-            </div>
+            </motion.div>
         </section>
     );
 }

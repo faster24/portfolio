@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 type Book = {
     title: string;
@@ -77,73 +78,60 @@ export function Books() {
     };
 
     return (
-        <section id="books" className="py-24 bg-[var(--surface-muted)]">
-            <div className="container mx-auto px-4">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
-                >
-                    <div>
-                        <h2 className="text-3xl md:text-5xl font-bold mb-4">Books I Read & Recommend</h2>
-                        <p className="text-[color:var(--muted-foreground)] max-w-2xl">
-                            A rotating shelf of books that shaped how I build products, lead teams, and keep learning.
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-3">
-                        <button
-                            type="button"
-                            onClick={() => handleScroll("left")}
-                            aria-label="Scroll books left"
-                            className="h-10 w-10 rounded-full border border-[color:var(--border)] bg-[var(--card)] text-[color:var(--foreground)] transition hover:border-[color:var(--border-strong)] hover:bg-[var(--card-hover)]"
-                        >
-                            <ChevronLeft className="h-5 w-5 mx-auto" />
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => handleScroll("right")}
-                            aria-label="Scroll books right"
-                            className="h-10 w-10 rounded-full border border-[color:var(--border)] bg-[var(--card)] text-[color:var(--foreground)] transition hover:border-[color:var(--border-strong)] hover:bg-[var(--card-hover)]"
-                        >
-                            <ChevronRight className="h-5 w-5 mx-auto" />
-                        </button>
-                    </div>
-                </motion.div>
+        <section id="books" className="scroll-mt-16 bg-[var(--surface-muted)] py-[clamp(4rem,8vw,8rem)]">
+            <div className="mx-auto max-w-[1280px] px-6">
+                <SectionHeading
+                    index="06"
+                    label="Reading"
+                    title="Books I read & recommend"
+                    description="Books that shaped how I write code and plan my work."
+                />
+
+                <div className="mb-6 flex justify-end gap-2">
+                    <button
+                        type="button"
+                        onClick={() => handleScroll("left")}
+                        aria-label="Scroll books left"
+                        className="flex h-10 w-10 items-center justify-center rounded-lg border-[1.5px] border-[color:var(--border-strong)] transition-colors duration-200 hover:bg-[var(--background)]"
+                    >
+                        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => handleScroll("right")}
+                        aria-label="Scroll books right"
+                        className="flex h-10 w-10 items-center justify-center rounded-lg border-[1.5px] border-[color:var(--border-strong)] transition-colors duration-200 hover:bg-[var(--background)]"
+                    >
+                        <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                    </button>
+                </div>
 
                 <div
                     ref={sliderRef}
-                    className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
+                    className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4"
                 >
                     {books.map((book, index) => (
                         <motion.article
                             key={book.title}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 16 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="min-w-[260px] sm:min-w-[320px] max-w-sm snap-start rounded-2xl border border-[color:var(--border)] bg-[var(--card)] p-6 transition hover:border-[color:var(--border-strong)] hover:bg-[var(--card-hover)]"
+                            transition={{ duration: 0.42, ease: "easeOut", delay: index * 0.08 }}
+                            className="w-[260px] shrink-0 snap-start sm:w-[300px]"
                         >
-                            <div className="relative mb-5 overflow-hidden rounded-xl border border-[color:var(--border)]">
-                                <Image
-                                    src={book.image}
-                                    alt={`${book.title} cover`}
-                                    width={320}
-                                    height={420}
-                                    className="h-60 w-full object-cover"
-                                />
-                                <span className="absolute left-3 top-3 rounded-full bg-[var(--surface-elevated)] px-3 py-1 text-xs font-semibold text-[color:var(--foreground)]">
-                                    {book.status}
-                                </span>
-                            </div>
-                            <h3 className="text-xl font-bold mb-1">{book.title}</h3>
-                            <p className="text-sm text-indigo-500 mb-3">{book.author}</p>
-                            <p className="text-[color:var(--muted-foreground)] text-sm leading-relaxed mb-4">{book.description}</p>
-                            <div className="flex items-center justify-between text-xs font-medium text-[color:var(--muted-foreground)]">
-                                <span>Published {book.year}</span>
-                                <span>Personal Shelf</span>
-                            </div>
+                            <Image
+                                src={book.image}
+                                alt={`${book.title} cover`}
+                                width={300}
+                                height={420}
+                                className="h-72 w-full rounded-lg border border-[color:var(--border)] object-cover"
+                            />
+                            <p className="mt-5 font-mono text-xs text-[color:var(--muted-foreground)]">
+                                <span className="text-[color:var(--accent)]">{book.status}</span> · {book.year}
+                            </p>
+                            <h3 className="mt-2 text-lg font-bold tracking-tight">{book.title}</h3>
+                            <p className="text-sm text-[color:var(--muted-foreground)]">{book.author}</p>
+                            <p className="mt-3 text-sm leading-relaxed">{book.description}</p>
                         </motion.article>
                     ))}
                 </div>
